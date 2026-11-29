@@ -39,3 +39,6 @@
 - [x] Swap Near Me for Share and Share for List Room on the owner bar only
 - [x] Make owner Home always open the owner dashboard
 - [x] Verify owner and renter bars, Home, List Room prerequisite flow, and Share popup on mobile
+
+## Payments request
+- [ ] Review existing Razorpay payments and clarify whether to continue with them or switch providers.
