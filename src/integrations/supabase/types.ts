@@ -22,6 +22,7 @@ export type Database = {
           sender_id: string
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -55,6 +56,7 @@ export type Database = {
           participant_2: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           ended_at?: string | null
@@ -91,6 +93,7 @@ export type Database = {
           user_id: string
           user_type: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_stage?: string | null
           created_at?: string
@@ -154,6 +157,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -189,6 +193,7 @@ export type Database = {
           room_id: string
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -232,6 +237,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -282,6 +288,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           archived?: boolean | null
           comments?: string | null
@@ -333,6 +340,7 @@ export type Database = {
           renter_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string
@@ -362,6 +370,7 @@ export type Database = {
           room_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -383,6 +392,7 @@ export type Database = {
           token: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -421,6 +431,7 @@ export type Database = {
           supabase_user_id: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           firebase_uid: string
@@ -448,6 +459,7 @@ export type Database = {
           longitude: number
           name: string
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           created_at?: string
@@ -484,6 +496,7 @@ export type Database = {
           verified_at: string | null
           verified_by: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -530,6 +543,7 @@ export type Database = {
           receiver_id: string
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -571,6 +585,7 @@ export type Database = {
           renter_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           billing_month?: string
           created_at?: string
@@ -608,6 +623,7 @@ export type Database = {
           renter_id: string
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           archived?: boolean | null
           created_at?: string
@@ -640,6 +656,7 @@ export type Database = {
           title: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           deep_link_url?: string | null
@@ -683,6 +700,7 @@ export type Database = {
           restarted_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -722,6 +740,7 @@ export type Database = {
           upi_id: string | null
           upi_phone_number: string | null
         }
+        ComputedFields: never
         Insert: {
           accommodation_type?: string | null
           created_at?: string
@@ -779,6 +798,7 @@ export type Database = {
           updated_at: string
           upi_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -823,6 +843,7 @@ export type Database = {
           transaction_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           billing_month?: string | null
@@ -906,6 +927,7 @@ export type Database = {
           user_id: string
           zip_code: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           amenities?: Json | null
@@ -950,6 +972,7 @@ export type Database = {
           source: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -982,6 +1005,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           collaborator_id: string
           created_at?: string
@@ -1017,6 +1041,7 @@ export type Database = {
           reward_amount: number
           reward_status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1051,6 +1076,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1090,6 +1116,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           archived?: boolean | null
           chat_room_id?: string
@@ -1134,6 +1161,7 @@ export type Database = {
           status_set_at: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           due_date: string
@@ -1203,6 +1231,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           billing_month?: string | null
           created_at?: string
@@ -1260,6 +1289,7 @@ export type Database = {
           status: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           due_date?: string | null
@@ -1305,6 +1335,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1341,6 +1372,7 @@ export type Database = {
           redeemed_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           bill_amount: number
           coupon_code: string
@@ -1370,6 +1402,7 @@ export type Database = {
           room_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           comment?: string | null
           created_at?: string
@@ -1394,7 +1427,7 @@ export type Database = {
           booking: boolean | null
           created_at: string
           description: string
-          facilities: Json
+          facilities: NonNullable<Json>
           hostel_rent: number | null
           house_name: string | null
           house_no: string | null
@@ -1418,12 +1451,13 @@ export type Database = {
           updated_at: string | null
           videos: string[] | null
         }
+        ComputedFields: never
         Insert: {
           available?: boolean
           booking?: boolean | null
           created_at?: string
           description: string
-          facilities?: Json
+          facilities?: NonNullable<Json>
           hostel_rent?: number | null
           house_name?: string | null
           house_no?: string | null
@@ -1452,7 +1486,7 @@ export type Database = {
           booking?: boolean | null
           created_at?: string
           description?: string
-          facilities?: Json
+          facilities?: NonNullable<Json>
           hostel_rent?: number | null
           house_name?: string | null
           house_no?: string | null
@@ -1489,6 +1523,7 @@ export type Database = {
           selected_category: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           filters?: Json | null
@@ -1524,6 +1559,7 @@ export type Database = {
           user_agent: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           details?: Json | null
@@ -1556,6 +1592,7 @@ export type Database = {
           id: string
           room_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1614,6 +1651,7 @@ export type Database = {
           upi_id: string | null
           upi_phone_number: string | null
         }
+        ComputedFields: never
         Insert: {
           accommodation_type?: string | null
           avatar_url?: string | null
@@ -1687,6 +1725,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -1732,6 +1771,7 @@ export type Database = {
           updated_at: string | null
           videos: string[] | null
         }
+        ComputedFields: never
         Insert: {
           available?: boolean | null
           booking?: boolean | null
@@ -1781,6 +1821,7 @@ export type Database = {
           id: string | null
           public_id: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           full_name?: string | null
@@ -1849,7 +1890,10 @@ export type Database = {
         Args: { new_owner_id: string; renter_user_id: string }
         Returns: undefined
       }
-      auto_approve_disconnect_requests: { Args: never; Returns: undefined }
+      auto_approve_disconnect_requests: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       can_access_owner_contact: {
         Args: { room_owner_id: string }
         Returns: boolean
@@ -1873,7 +1917,10 @@ export type Database = {
           has_conflict: boolean
         }[]
       }
-      cleanup_stale_waiting_sessions: { Args: never; Returns: undefined }
+      cleanup_stale_waiting_sessions: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       create_document_record: {
         Args: {
           p_document_type: string
@@ -1928,13 +1975,19 @@ export type Database = {
         Args: { p_referral_code: string }
         Returns: Json
       }
-      ensure_unique_public_id: { Args: never; Returns: string }
+      ensure_unique_public_id: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       find_or_create_anonymous_chat: {
         Args: { user_id_param: string }
         Returns: string
       }
-      generate_public_id: { Args: never; Returns: string }
-      generate_referral_code: { Args: never; Returns: string }
+      generate_public_id: { Args: Record<PropertyKey, never>; Returns: string }
+      generate_referral_code: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_active_renter_relationships: {
         Args: { renter_user_id: string }
         Returns: {
@@ -1951,9 +2004,12 @@ export type Database = {
           updated_at: string
         }[]
       }
-      get_current_user_role: { Args: never; Returns: string }
+      get_current_user_role: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_my_collaborations: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           collaborator_avatar: string
           collaborator_id: string
@@ -1973,7 +2029,7 @@ export type Database = {
         }[]
       }
       get_my_owner_properties: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           accommodation_type: string
           created_at: string
@@ -1998,7 +2054,7 @@ export type Database = {
         }[]
       }
       get_or_create_referral_code: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           referral_code: string
           referral_id: string
@@ -2009,7 +2065,7 @@ export type Database = {
         Returns: string
       }
       get_public_room_listings: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           available: boolean
           created_at: string
@@ -2057,7 +2113,7 @@ export type Database = {
         }[]
       }
       get_room_details_for_authenticated: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           available: boolean
           created_at: string
@@ -2080,7 +2136,7 @@ export type Database = {
         }[]
       }
       get_rooms_public: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           available: boolean
           created_at: string
@@ -2103,7 +2159,7 @@ export type Database = {
         }[]
       }
       get_search_suggestion_catalog: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           kind: string
           listing_count: number
