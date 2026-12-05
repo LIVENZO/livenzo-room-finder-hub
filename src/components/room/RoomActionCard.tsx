@@ -12,6 +12,7 @@ import { toast } from 'sonner';
 import BookingFlowSheet from './BookingFlowSheet';
 import BookingPriceBreakdown from './BookingPriceBreakdown';
 import { useBookVisit } from './BookVisitDialog';
+import { trackBehaviour } from '@/services/BehaviourTrackingService';
 
 
 interface RoomActionCardProps {
@@ -37,6 +38,7 @@ const RoomActionCard: React.FC<RoomActionCardProps> = ({
   const isOwner = user?.id === room.ownerId;
 
   const handleBookNow = () => {
+    trackBehaviour('book_room_tapped', { roomId: room.id });
     if (!user) {
       toast.error('Please login to book a room');
       return;
@@ -78,7 +80,10 @@ const RoomActionCard: React.FC<RoomActionCardProps> = ({
               {/* Book a Visit Button */}
               <Button
               className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground"
-              onClick={openVisitDialog}>
+              onClick={() => {
+                trackBehaviour('book_visit_tapped', { roomId: room.id });
+                openVisitDialog();
+              }}>
 
                 🏠 Book a Visit
               </Button>

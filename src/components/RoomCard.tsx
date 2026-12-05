@@ -16,6 +16,7 @@ import { useAuth } from "@/context/AuthContext";
 import { addFavorite, removeFavorite, checkIsFavorite } from "@/services/FavoriteService";
 import { toast } from "sonner";
 import { logPropertyClick } from "@/services/SearchAnalyticsService";
+import { trackBehaviour } from "@/services/BehaviourTrackingService";
 
 interface RoomCardProps {
   room: Room;
@@ -54,7 +55,10 @@ const RoomCard: React.FC<RoomCardProps> = ({ room, searchContext }) => {
       if (result) setIsFavorite(false);
     } else {
       const result = await addFavorite(user.id, room.id);
-      if (result) setIsFavorite(true);
+      if (result) {
+        setIsFavorite(true);
+        trackBehaviour("property_saved", { roomId: room.id });
+      }
     }
 
     setIsLoading(false);

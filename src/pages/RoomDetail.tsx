@@ -18,6 +18,7 @@ import FreeDropOverlay from '@/components/room/FreeDropOverlay';
 import { supabase } from '@/integrations/supabase/client';
 import { getRoomPricing, applyPgHostelPricing } from '@/utils/pricingUtils';
 import Seo, { OG_ROOMS } from '@/components/seo/Seo';
+import { schedulePropertyView } from '@/services/BehaviourTrackingService';
 import { buildRoomJsonLd } from '@/utils/roomSchema';
 
 const RoomDetail = () => {
@@ -92,6 +93,11 @@ const RoomDetail = () => {
     roomAmenities,
     roomAvailability
   } = useRoomDetail(id, room);
+
+  useEffect(() => {
+    if (!room?.id) return;
+    return schedulePropertyView(room.id);
+  }, [room?.id]);
 
   const handleImageClick = (index: number) => {
     setViewerInitialIndex(index);

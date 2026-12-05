@@ -6,6 +6,7 @@ import { useAuth } from '@/context/auth';
 import { getRoomPricing } from '@/utils/pricingUtils';
 import BookingFlowSheet from './BookingFlowSheet';
 import { useBookVisit } from './BookVisitDialog';
+import { trackBehaviour } from '@/services/BehaviourTrackingService';
 
 interface StickyBottomBarProps {
   room: Room;
@@ -43,10 +44,14 @@ const StickyBottomBar = ({ room, actionCardRef }: StickyBottomBarProps) => {
     return null;
   }
 
-  const handleBookVisit = openVisitDialog;
+  const handleBookVisit = () => {
+    trackBehaviour('book_visit_tapped', { roomId: room.id });
+    openVisitDialog();
+  };
 
 
   const handleBookNow = () => {
+    trackBehaviour('book_room_tapped', { roomId: room.id });
     if (!user) {
       toast.error('Please login to book a room');
       return;

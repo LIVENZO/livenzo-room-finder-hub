@@ -11,6 +11,7 @@ import {
   DialogFooter,
 } from '@/components/ui/dialog';
 import { CalendarIcon, Clock } from 'lucide-react';
+import { trackBehaviour } from '@/services/BehaviourTrackingService';
 
 /**
  * Shared visit-booking flow used by both the "Book a Visit" (sticky bar)
@@ -36,6 +37,7 @@ export const useBookVisit = (room: Room) => {
     const message = `Hi Livenzo,\n\nI'd like to book a visit for:\n🏠 ${propertyLine}\n\n📅 Date: ${visitDate}\n🕒 Time: ${visitTime}\n\nPlease confirm if this slot is available. Thank you!`;
     const encodedMessage = encodeURIComponent(message);
     window.open(`https://wa.me/917488698970?text=${encodedMessage}`, '_blank');
+    trackBehaviour('visit_request_submitted', { roomId: room.id });
     setVisitDialogOpen(false);
   };
 

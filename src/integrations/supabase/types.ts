@@ -1620,6 +1620,40 @@ export type Database = {
           },
         ]
       }
+      user_behaviour_events: {
+        Row: {
+          anonymous_session_id: string
+          created_at: string
+          event_type: string
+          id: string
+          idempotency_key: string
+          room_id: string | null
+          search_context: NonNullable<Json>
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          anonymous_session_id: string
+          created_at?: string
+          event_type: string
+          id?: string
+          idempotency_key: string
+          room_id?: string | null
+          search_context?: NonNullable<Json>
+          user_id?: string | null
+        }
+        Update: {
+          anonymous_session_id?: string
+          created_at?: string
+          event_type?: string
+          id?: string
+          idempotency_key?: string
+          room_id?: string | null
+          search_context?: NonNullable<Json>
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       user_profiles: {
         Row: {
           accommodation_type: string | null
