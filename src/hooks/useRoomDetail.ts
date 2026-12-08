@@ -6,7 +6,6 @@ import { Room } from '@/types/room';
 import { useAuth } from '@/context/AuthContext';
 import { checkIsFavorite, addFavorite, removeFavorite } from '@/services/FavoriteService';
 import { fetchUserProfile } from '@/services/UserProfileService';
-import { trackBehaviour } from '@/services/BehaviourTrackingService';
 
 export const useRoomDetail = (roomId: string | undefined, room: Room | null) => {
   const navigate = useNavigate();
@@ -55,10 +54,7 @@ export const useRoomDetail = (roomId: string | undefined, room: Room | null) => 
       if (result) setIsFavorite(false);
     } else {
       const result = await addFavorite(user.id, room.id);
-      if (result) {
-        setIsFavorite(true);
-        trackBehaviour('property_saved', { roomId: room.id });
-      }
+      if (result) setIsFavorite(true);
     }
     
     setFavoritesLoading(false);

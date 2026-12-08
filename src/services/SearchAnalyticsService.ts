@@ -1,5 +1,4 @@
 import { supabase } from "@/integrations/supabase/client";
-import { trackSearchSubmitted } from "@/services/BehaviourTrackingService";
 
 const RECENT_SEARCHES_KEY = "livenzo_recent_searches";
 const MAX_RECENT_SEARCHES = 10;
@@ -19,13 +18,6 @@ interface SearchLogData {
  * Log a search event with 500ms debounce to prevent spam.
  */
 export const logSearch = (data: SearchLogData) => {
-  trackSearchSubmitted({
-    query: data.searchQuery,
-    category: data.selectedCategory,
-    nearMeUsed: data.nearMeUsed,
-    hotspotUsed: data.hotspotUsed,
-    filters: data.filters as Record<string, unknown>,
-  });
   if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
 
   searchDebounceTimer = setTimeout(async () => {

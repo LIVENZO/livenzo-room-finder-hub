@@ -17,7 +17,6 @@ import { QrPaymentScreen } from '@/components/payments/QrPaymentScreen';
 import BookingPriceBreakdown from './BookingPriceBreakdown';
 import { Room } from '@/types/room';
 import { getRoomPricing } from '@/utils/pricingUtils';
-import { trackBehaviour } from '@/services/BehaviourTrackingService';
 
 interface BookingFlowSheetProps {
   open: boolean;
@@ -178,7 +177,6 @@ const BookingFlowSheet: React.FC<BookingFlowSheetProps> = ({
         if (error) throw error;
         if (data) {
           setBookingId(data.id);
-          trackBehaviour('booking_enquiry_submitted', { roomId });
           return data.id;
         }
       }
