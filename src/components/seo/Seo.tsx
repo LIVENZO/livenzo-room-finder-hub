@@ -1,7 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
-export const SITE_URL = 'https://livenzo-room-finder-hub.lovable.app';
+export const SITE_URL = 'https://livenzo.site';
 export const OG_HOME = `${SITE_URL}/og/livenzo-home.jpg`;
 export const OG_ROOMS = `${SITE_URL}/og/livenzo-rooms.jpg`;
 

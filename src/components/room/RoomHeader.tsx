@@ -30,7 +30,7 @@ const RoomHeader: React.FC<RoomHeaderProps> = ({
   });
 
   const handleShare = () => {
-    const shareUrl = `https://livenzo-room-finder-hub.lovable.app/room/${room.id}`;
+    const shareUrl = `https://livenzo.site/room/${room.id}`;
     const shareText = `Check out this room on Livenzo 👇\n₹${room.price.toLocaleString()}/month – ${room.title}, ${room.location}\n${shareUrl}`;
     
     // Open WhatsApp directly

@@ -165,14 +165,14 @@ serve(async (req) => {
         ? `🏠 Your owner sent a new notice: "${noticeTitle}"`
         : (noticeMsg ? `🏠 Your owner sent a new notice: "${noticeMsg.substring(0, 80)}"` : '🏠 Your owner sent a new notice.');
       data.notice_id = record.id;
-      data.deep_link_url = `https://livenzo-room-finder-hub.lovable.app/notices?id=${record.id}`;
+      data.deep_link_url = `https://livenzo.site/notices?id=${record.id}`;
     } else if (type === 'document') {
       targetUserId = record.owner_id ?? null;
       title = '📄 New Document Uploaded';
       body = '📎 A renter uploaded a document for you to review.';
       data.document_id = record.id;
       data.relationship_id = record.relationship_id;
-      data.deep_link_url = `https://livenzo-room-finder-hub.lovable.app/connections/${record.relationship_id}`;
+      data.deep_link_url = `https://livenzo.site/connections/${record.relationship_id}`;
     } else if (type === 'complaint') {
       targetUserId = record.owner_id ?? null;
       title = '⚠️ New Complaint from Renter';
@@ -180,21 +180,21 @@ serve(async (req) => {
       body = complaintTitle ? `🙋 A renter submitted a complaint: "${complaintTitle}"` : '🙋 A renter submitted a new complaint.';
       data.complaint_id = record.id;
       data.relationship_id = record.relationship_id;
-      data.deep_link_url = `https://livenzo-room-finder-hub.lovable.app/connections/${record.relationship_id}`;
+      data.deep_link_url = `https://livenzo.site/connections/${record.relationship_id}`;
     } else if (type === 'payment_reminder') {
       targetUserId = record.renter_id ?? null;
       title = '⚠️ Payment Reminder';
       body = record.message || '⚠️ Your rent is pending. Please complete your payment.';
       data.payment_reminder_id = record.relationship_id;
       data.amount = record.amount;
-      data.deep_link_url = record.deep_link_url || 'https://livenzo-room-finder-hub.lovable.app/payments';
+      data.deep_link_url = record.deep_link_url || 'https://livenzo.site/payments';
     } else if (type === 'connection_request') {
       targetUserId = record.owner_id ?? null;
       title = '🔔 New Connection Request';
       body = 'A renter wants to connect with you. Review their request now.';
       data.relationship_id = record.id;
       data.renter_id = record.renter_id;
-      data.deep_link_url = `https://livenzo-room-finder-hub.lovable.app/connections?tab=requests`;
+      data.deep_link_url = `https://livenzo.site/connections?tab=requests`;
     }
 
     if (!targetUserId) {

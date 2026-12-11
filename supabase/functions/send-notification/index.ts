@@ -137,7 +137,7 @@ serve(async (req) => {
     const effectiveType = incomingType || 'general';
     const noticeId = (data && (data as any).notice_id != null) ? String((data as any).notice_id) : undefined;
 
-    const baseUrl = 'https://livenzo-room-finder-hub.lovable.app';
+    const baseUrl = 'https://livenzo.site';
 
     // Map a type to a default path (used when specific id isn't required)
     function getDeepLinkPath(notificationType?: string, recordId?: string): string {

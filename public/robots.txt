@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://livenzo-room-finder-hub.lovable.app/sitemap.xml
+Sitemap: https://livenzo.site/sitemap.xml

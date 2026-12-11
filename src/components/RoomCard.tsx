@@ -63,7 +63,7 @@ const RoomCard: React.FC<RoomCardProps> = ({ room, searchContext }) => {
   const handleShare = (e: React.MouseEvent) => {
     e.stopPropagation();
 
-    const shareUrl = `https://livenzo-room-finder-hub.lovable.app/room/${room.id}`;
+    const shareUrl = `https://livenzo.site/room/${room.id}`;
     const shareText = `Check out this room on Livenzo 👇\n₹${pricing.currentRoomPrice.toLocaleString()}/month – ${room.title}, ${room.location}\n${shareUrl}`;
 
     const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;

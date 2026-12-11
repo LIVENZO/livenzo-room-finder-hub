@@ -3,7 +3,7 @@
 import { writeFileSync } from "fs"
 import { resolve } from "path"
 
-const BASE_URL = "https://livenzo-room-finder-hub.lovable.app"
+const BASE_URL = "https://livenzo.site"
 
 interface SitemapEntry {
   path: string
