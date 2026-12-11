@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
 import { Browser } from "@capacitor/browser";
 import { Capacitor } from "@capacitor/core";
@@ -30,6 +30,10 @@ const FloatingWhatsAppButton: React.FC = () => {
   const location = useLocation();
   const { isOwner, user, userRole } = useAuth();
   const { getRoom } = useRooms();
+  // The context hands out a new function identity on every render, so read it
+  // through a ref to keep this effect from restarting and cancelling its own fetch.
+  const getRoomRef = useRef(getRoom);
+  getRoomRef.current = getRoom;
   const { id } = useParams<{ id: string }>();
 
   const isDashboard = location.pathname === "/dashboard";
@@ -50,7 +54,7 @@ const FloatingWhatsAppButton: React.FC = () => {
       return;
     }
 
-    const cached = getRoom(id);
+    const cached = getRoomRef.current(id);
     const cachedName = cached?.house_name || cached?.title || null;
     if (cachedName) {
       setPropertyName(cachedName);
@@ -71,12 +75,12 @@ const FloatingWhatsAppButton: React.FC = () => {
     return () => {
       active = false;
     };
-  }, [visible, isRoomPage, id, getRoom]);
+  }, [visible, isRoomPage, id]);
 
   if (!visible) return null;
 
   const message = propertyName
-    ? `${BASE_MESSAGE}\n\nProperty: ${propertyName}`
+    ? `${BASE_MESSAGE}\n\n🏢 ${propertyName}`
     : BASE_MESSAGE;
 
   const handleClick = () => {
