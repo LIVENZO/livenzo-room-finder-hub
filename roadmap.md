@@ -44,3 +44,8 @@
 - [x] Show a green ripple-animated WhatsApp button bottom-right on the Student dashboard and property pages only
 - [x] Reuse the existing support number and pre-filled message, adding the property name on property pages
 - [x] Verify renter and owner states, message text, ripple count, and spacing above the bottom navigation (real sign-in unavailable: checked with a locally simulated session)
+
+## WhatsApp sticker on Find Room
+- [x] Show the floating WhatsApp sticker on the Find Room page for renters
+- [x] Use the pre-filled message "Hi, I need help to find PG/Hostel/BHK."
+- [x] Verify renter visibility on Find Room, dashboard and property pages, message text, ripple count, spacing above the bottom navigation, and owner absence (real sign-in unavailable: checked with a locally simulated session)

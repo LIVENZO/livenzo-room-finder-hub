@@ -8,8 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 // Same support number already used by the Book a Visit flow (BookVisitDialog).
 const SUPPORT_PHONE = "917488698970";
-const BASE_MESSAGE =
-  "Hi Livenzo Team! I'm looking for a PG/Hostel/Room in Kota. Can you please help me find suitable accommodation?";
+const BASE_MESSAGE = "Hi, I need help to find PG/Hostel/BHK.";
 
 const openExternalUrl = async (url: string) => {
   if (Capacitor.isNativePlatform()) {
@@ -24,19 +23,24 @@ const openExternalUrl = async (url: string) => {
 };
 
 /**
- * Floating WhatsApp support button for the Student (renter) dashboard only.
- * Never rendered for owners; hidden everywhere outside the dashboard and
- * property pages.
+ * Floating WhatsApp support button for renter screens: the Student dashboard,
+ * the Find Room listings page and property pages. Never rendered for owners.
  */
 const FloatingWhatsAppButton: React.FC = () => {
   const location = useLocation();
-  const { isOwner, user } = useAuth();
+  const { isOwner, user, userRole } = useAuth();
   const { getRoom } = useRooms();
   const { id } = useParams<{ id: string }>();
 
   const isDashboard = location.pathname === "/dashboard";
+  const isFindRoom = location.pathname === "/find-room";
   const isRoomPage = /^\/room\/[^/]+$/.test(location.pathname);
-  const visible = Boolean(user) && !isOwner && (isDashboard || isRoomPage);
+  const visible =
+    Boolean(user) &&
+    !isOwner &&
+    // Wait until the signed-in role is known so owners never see a flash.
+    userRole !== null &&
+    (isDashboard || isFindRoom || isRoomPage);
 
   const [propertyName, setPropertyName] = useState<string | null>(null);
 
