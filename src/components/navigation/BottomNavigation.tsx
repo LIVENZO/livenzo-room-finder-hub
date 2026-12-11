@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Home, Loader2, MapPin, Plus, Search, Share2, User, Users } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -94,6 +94,60 @@ const BottomNavigation: React.FC = () => {
       onClick: () => navigate('/profile'),
     },
   ];
+
+  const itemsRef = useRef(items);
+  itemsRef.current = items;
+
+  // Instagram-style horizontal swipe between tabs. Ignores vertical scrolls,
+  // form fields, dialogs, maps, carousels and any horizontally scrollable area.
+  useEffect(() => {
+    let start: { x: number; y: number; t: number } | null = null;
+
+    const isBlocked = (target: EventTarget | null) => {
+      let el = target instanceof Element ? target : null;
+      while (el && el !== document.body) {
+        if (
+          el.matches(
+            'input, textarea, select, [contenteditable="true"], [role="dialog"], [role="slider"], [data-no-swipe], [aria-roledescription="carousel"], .leaflet-container, [data-vaul-drawer], video'
+          )
+        ) return true;
+        const style = window.getComputedStyle(el);
+        if (/(auto|scroll)/.test(style.overflowX) && el.scrollWidth > el.clientWidth + 1) return true;
+        el = el.parentElement;
+      }
+      return false;
+    };
+
+    const onStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1 || isBlocked(e.target)) { start = null; return; }
+      const t = e.touches[0];
+      start = { x: t.clientX, y: t.clientY, t: Date.now() };
+    };
+
+    const onEnd = (e: TouchEvent) => {
+      if (!start) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - start.x;
+      const dy = t.clientY - start.y;
+      const elapsed = Date.now() - start.t;
+      start = null;
+      if (Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * 0.5 || elapsed > 700) return;
+      if (document.querySelector('[role="dialog"]')) return;
+      const list = itemsRef.current;
+      const current = list.findIndex((item) => item.active);
+      if (current === -1) return;
+      const next = current + (dx < 0 ? 1 : -1);
+      if (next < 0 || next >= list.length) return;
+      list[next].onClick();
+    };
+
+    document.addEventListener('touchstart', onStart, { passive: true });
+    document.addEventListener('touchend', onEnd, { passive: true });
+    return () => {
+      document.removeEventListener('touchstart', onStart);
+      document.removeEventListener('touchend', onEnd);
+    };
+  }, []);
 
   return (
     <>
