@@ -112,7 +112,10 @@ const Notices: React.FC = () => {
       />
       <div className="container mx-auto px-4 py-8 max-w-3xl">
         <div className="flex justify-between items-center mb-8">
-          <h1 className="text-3xl font-bold">Notices</h1>
+          <h1 className="text-3xl font-bold">
+            Notices
+            <span className="sr-only"> — rental updates for Livenzo students and owners</span>
+          </h1>
         </div>
 
         <NoticesList

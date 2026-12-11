@@ -423,7 +423,10 @@ const AnonymousChat = () => {
               <AvatarFallback className="bg-transparent text-primary-foreground text-sm font-medium">FS</AvatarFallback>
             </Avatar>
             <div>
-              <h1 className="font-semibold text-lg">Fellow Student</h1>
+              <h1 className="font-semibold text-lg">
+                Fellow Student
+                <span className="sr-only"> — anonymous chat with another student in Kota</span>
+              </h1>
               <p className="text-xs text-primary-foreground/80">
                 {partnerLeft
                   ? "Partner left"

@@ -53,3 +53,8 @@
 - [x] Cancelling the other filter whenever the user picks one, so only one location filter applies
 - [x] Stop the automatic hotspot proximity fallback while Near Me is active
 - [x] Verify Near Me, hotspot selection, and both switches on the live Find Room screen
+
+## Public page headings
+- [x] Describe the Notices page purpose in its heading
+- [x] Describe the anonymous student chat purpose in its heading
+- [x] Verify both headings and unchanged visible UI (real sign-in unavailable: checked with a locally simulated session)
