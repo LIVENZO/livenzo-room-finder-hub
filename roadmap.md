@@ -1,6 +1,5 @@
 ## Bottom navigation
-- [x] Add five-button mobile bottom navigation
-- [x] Reuse search, near-me, share, and profile flows
+- [x] Add five-button mobile bottom navigation- [x] Reuse search, near-me, share, and profile flows
 - [x] Verify active states and mobile layout
 
 ## Restaurant discount offer
@@ -49,3 +48,8 @@
 - [x] Show the floating WhatsApp sticker on the Find Room page for renters
 - [x] Use the pre-filled message "Hi, I need help to find PG/Hostel/BHK."
 - [x] Verify renter visibility on Find Room, dashboard and property pages, message text, ripple count, spacing above the bottom navigation, and owner absence (real sign-in unavailable: checked with a locally simulated session)
+
+## Near Me and hotspot exclusivity
+- [x] Cancelling the other filter whenever the user picks one, so only one location filter applies
+- [x] Stop the automatic hotspot proximity fallback while Near Me is active
+- [x] Verify Near Me, hotspot selection, and both switches on the live Find Room screen

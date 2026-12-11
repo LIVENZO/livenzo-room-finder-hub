@@ -110,7 +110,8 @@ const FindRoom: React.FC = () => {
       searchQuery: searchText,
       selectedCategory: propertyTypeFilter,
       nearMeUsed: true,
-      hotspotUsed: activeHotspot?.name,
+      // Tapping Near Me cancels any active hotspot, so none is applied here.
+      hotspotUsed: undefined,
       filters,
     });
   };

@@ -3,6 +3,7 @@ import { Room, RoomFilters } from '@/types/room';
 import { fetchTopRoomIds } from '@/services/topRoomsService';
 import { calculateDistance } from '@/utils/roomUtils';
 import { Hotspot, findMatchingHotspot } from '@/services/HotspotService';
+import { canUseHotspotFallback } from '@/utils/locationFilter';
 import { applyPgHostelPricing } from '@/utils/pricingUtils';
 
 // Price bucket thresholds
@@ -81,6 +82,7 @@ export const useRoomFilters = (
   rooms: Room[],
   activeHotspot: Hotspot | null = null,
   hotspots: Hotspot[] = [],
+  nearMeActive = false,
 ) => {
   const [filters, setFilters] = useState<RoomFilters>({});
   const [searchText, setSearchText] = useState('');
@@ -152,10 +154,10 @@ export const useRoomFilters = (
 
     let result = applyFilters(rooms, activeHotspot, searchText);
 
-    // Hotspot fallback: if text search returned 0 results and no hotspot is active,
-    // try to find a matching hotspot and filter by proximity
+    // Hotspot fallback: if text search returned 0 results and no location filter
+    // is active, try to find a matching hotspot and filter by proximity
     let effectiveHotspot = activeHotspot;
-    if (result.length === 0 && !activeHotspot && searchText.trim() && hotspots.length > 0) {
+    if (result.length === 0 && canUseHotspotFallback(nearMeActive, activeHotspot) && searchText.trim() && hotspots.length > 0) {
       const fallbackHotspot = findMatchingHotspot(searchText, hotspots);
       if (fallbackHotspot) {
         effectiveHotspot = fallbackHotspot;
@@ -208,7 +210,7 @@ export const useRoomFilters = (
     }
 
     return result;
-  }, [rooms, filters, searchText, activeHotspot, hotspots]);
+  }, [rooms, filters, searchText, activeHotspot, hotspots, nearMeActive]);
 
   return { 
     filters, 

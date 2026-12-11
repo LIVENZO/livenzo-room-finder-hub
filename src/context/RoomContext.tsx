@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useMemo, useRef } from "react";
+import React, { createContext, useContext, useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { toast } from "sonner";
 import { Room, RoomFilters, PropertyTypeFilter, SearchFeedback } from "@/types/room";
 import { fetchRooms as fetchRoomsService } from "@/services/roomService";
@@ -49,7 +49,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
     isActive: nearMeActive,
     isLoading: nearMeLoading,
     error: nearMeError,
-    activateNearMe,
+    activateNearMe: activateNearMeRaw,
     deactivateNearMe,
     calculateRoomDistances,
   } = useNearMe();
@@ -59,9 +59,21 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
     suggestions: hotspotSuggestions,
     activeHotspot,
     updateSuggestions: updateHotspotSuggestions,
-    selectHotspot,
+    selectHotspot: selectHotspotRaw,
     clearHotspot,
   } = useHotspotSearch();
+
+  // Near Me and hotspot search are mutually exclusive: the filter the user
+  // picks last wins, so both are never applied to the same result set.
+  const activateNearMe = useCallback(() => {
+    clearHotspot();
+    activateNearMeRaw();
+  }, [activateNearMeRaw, clearHotspot]);
+
+  const selectHotspot = useCallback((hotspot: Hotspot) => {
+    deactivateNearMe();
+    selectHotspotRaw(hotspot);
+  }, [deactivateNearMe, selectHotspotRaw]);
 
   const { filters, setFilters, filteredRooms, clearAllFilters, searchText, setSearchText } = useRoomFilters(
     useMemo(() => {
@@ -72,6 +84,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }, [searchScopeRooms, nearMeActive, calculateRoomDistances]),
     activeHotspot,
     hotspots,
+    nearMeActive,
   );
 
   const syncRooms = async (propertyType: PropertyTypeFilter = filters.propertyType ?? 'all', showSuccessToast = false) => {
