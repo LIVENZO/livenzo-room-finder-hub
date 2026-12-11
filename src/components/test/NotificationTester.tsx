@@ -112,14 +112,14 @@ export const NotificationTester: React.FC = () => {
         testData = {
           type: 'payment_delay',
           payment_id: "test-payment-123",
-          deep_link_url: "https://livenzo.site/payments"
+          deep_link_url: "https://livenzo-room-finder-hub.lovable.app/payments"
         };
         break;
       case 'owner_notice':
         testData = {
           type: 'notice',
           notice_id: "test-notice-456",
-          deep_link_url: "https://livenzo.site/notice?id=test-notice-456"
+          deep_link_url: "https://livenzo-room-finder-hub.lovable.app/notice?id=test-notice-456"
         };
         break;
       case 'complaint':
@@ -127,23 +127,23 @@ export const NotificationTester: React.FC = () => {
           type: 'complaint',
           complaint_id: "test-complaint-789",
           relationship_id: "test-relationship-abc",
-          deep_link_url: "https://livenzo.site/connections"
+          deep_link_url: "https://livenzo-room-finder-hub.lovable.app/connections"
         };
         break;
       case 'connection_request':
         testData = {
           type: 'connection_request',
-          deep_link_url: "https://livenzo.site/connections"
+          deep_link_url: "https://livenzo-room-finder-hub.lovable.app/connections"
         };
         break;
       case 'document':
         testData = {
           type: 'document',
-          deep_link_url: "https://livenzo.site/connections"
+          deep_link_url: "https://livenzo-room-finder-hub.lovable.app/connections"
         };
         break;
       default:
-        testData = { type, deep_link_url: "https://livenzo.site/dashboard" };
+        testData = { type, deep_link_url: "https://livenzo-room-finder-hub.lovable.app/dashboard" };
     }
     
     console.log('🧪 Testing notification navigation with:', testData);

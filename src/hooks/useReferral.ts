@@ -3,7 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/context/auth';
 import { toast } from 'sonner';
 
-const APP_URL = 'https://livenzo.site';
+const APP_URL = 'https://livenzo-room-finder-hub.lovable.app';
 const REFERRAL_STORAGE_KEY = 'pendingReferralCode';
 
 export const useReferral = () => {
