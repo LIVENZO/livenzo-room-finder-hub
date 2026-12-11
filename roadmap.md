@@ -39,3 +39,8 @@
 - [x] Swap Near Me for Share and Share for List Room on the owner bar only
 - [x] Make owner Home always open the owner dashboard
 - [x] Verify owner and renter bars, Home, List Room prerequisite flow, and Share popup on mobile
+
+## Floating WhatsApp support button
+- [x] Show a green ripple-animated WhatsApp button bottom-right on the Student dashboard and property pages only
+- [x] Reuse the existing support number and pre-filled message, adding the property name on property pages
+- [x] Verify renter and owner states, message text, ripple count, and spacing above the bottom navigation (real sign-in unavailable: checked with a locally simulated session)

@@ -4,6 +4,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import NavBar from "./navigation/NavBar";
 import SideBar from "./navigation/SideBar";
 import BottomNavigation from "./navigation/BottomNavigation";
+import FloatingWhatsAppButton from "./whatsapp/FloatingWhatsAppButton";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -40,6 +41,9 @@ const Layout: React.FC<LayoutProps> = ({ children, hideNav = false }) => {
           {children}
         </div>
       </main>
+
+      {/* Floating WhatsApp support button (Student dashboard only) */}
+      <FloatingWhatsAppButton />
     </div>
   );
 };
