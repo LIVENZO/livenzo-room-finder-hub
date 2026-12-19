@@ -35,6 +35,18 @@ const normalizeText = (value: string) => value
   .replace(/\s+/g, ' ')
   .trim();
 
+const normalizeListingName = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+export const isExactListingNameMatch = (
+  query: string,
+  title?: string | null,
+  houseName?: string | null,
+) => {
+  const normalizedQuery = normalizeListingName(query);
+  return normalizedQuery.length > 0 && [title, houseName]
+    .some((name) => name != null && normalizeListingName(name) === normalizedQuery);
+};
+
 const phraseIncludes = (query: string, phrases: string[]) =>
   phrases.some((phrase) => new RegExp(`(^|\\s)${phrase.replace(/ /g, '\\s+')}($|\\s)`).test(query));
 

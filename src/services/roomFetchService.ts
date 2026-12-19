@@ -5,7 +5,7 @@ import { mapDbRoomToRoom } from '@/utils/roomUtils';
 import { securityAudit } from '@/services/security/securityAudit';
 import { Hotspot } from '@/services/HotspotService';
 import { RoomFilters, SearchFeedback } from '@/types/room';
-import { parseSearchIntent, resolveSearchFilters } from '@/utils/searchIntent';
+import { isExactListingNameMatch, parseSearchIntent, resolveSearchFilters } from '@/utils/searchIntent';
 
 const ROOM_LIST_SELECT = `
   id,
@@ -138,7 +138,11 @@ export const searchRooms = async (
     }
 
     if (intent.affordable) {
-      rooms = [...rooms].sort((a, b) => a.price - b.price);
+      rooms = [...rooms].sort((a, b) => {
+        const exactNamePriority = Number(isExactListingNameMatch(intent.normalizedQuery, b.title, b.house_name))
+          - Number(isExactListingNameMatch(intent.normalizedQuery, a.title, a.house_name));
+        return exactNamePriority || a.price - b.price;
+      });
     }
 
     if (rooms.length === 0) {
