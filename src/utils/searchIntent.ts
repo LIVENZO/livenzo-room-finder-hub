@@ -47,6 +47,13 @@ export const isExactListingNameMatch = (
     .some((name) => name != null && normalizeListingName(name) === normalizedQuery);
 };
 
+export const compareExactListingNamePriority = <T extends { title?: string | null; house_name?: string | null }>(
+  query: string,
+  a: T,
+  b: T,
+) => Number(isExactListingNameMatch(query, b.title, b.house_name))
+  - Number(isExactListingNameMatch(query, a.title, a.house_name));
+
 const phraseIncludes = (query: string, phrases: string[]) =>
   phrases.some((phrase) => new RegExp(`(^|\\s)${phrase.replace(/ /g, '\\s+')}($|\\s)`).test(query));
 

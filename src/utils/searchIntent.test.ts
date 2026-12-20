@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isExactListingNameMatch, parseSearchIntent, resolveSearchFilters } from './searchIntent';
+import { compareExactListingNamePriority, isExactListingNameMatch, parseSearchIntent, resolveSearchFilters } from './searchIntent';
 
 const hotspots = [
   { id: '1', name: 'Allen Safalya', latitude: 25.1, longitude: 75.8, city: 'Kota' },
@@ -61,5 +61,11 @@ describe('isExactListingNameMatch', () => {
 
   it('does not treat a partial listing name as an exact match', () => {
     expect(isExactListingNameMatch('suwalka inn', 'Best hostel in kota', 'Suwalka Inn girls residency')).toBe(false);
+  });
+
+  it('orders the exact property ahead of a cheaper approximate result', () => {
+    const exact = { title: 'Best hostel in kota', house_name: 'Suwalka Inn girls residency', price: 6000 };
+    const approximate = { title: 'Suwalka girls hostel', house_name: 'Another Residency', price: 3500 };
+    expect(compareExactListingNamePriority('suwalka inn girls residency', exact, approximate)).toBeLessThan(0);
   });
 });
