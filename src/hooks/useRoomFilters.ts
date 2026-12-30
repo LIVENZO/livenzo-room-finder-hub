@@ -5,6 +5,7 @@ import { calculateDistance } from '@/utils/roomUtils';
 import { Hotspot, findMatchingHotspot } from '@/services/HotspotService';
 import { canUseHotspotFallback } from '@/utils/locationFilter';
 import { applyPgHostelPricing } from '@/utils/pricingUtils';
+import { prioritizeExactNameMatches } from '@/utils/searchPriority';
 
 // Price bucket thresholds
 const PRICE_THRESHOLDS = {
@@ -176,7 +177,7 @@ export const useRoomFilters = (
         ...room,
         distance: calculateDistance(effectiveHotspot!.latitude, effectiveHotspot!.longitude, room.latitude!, room.longitude!),
       }));
-      return result;
+      return prioritizeExactNameMatches(result, searchText);
     }
 
     // Existing sorting logic (unchanged)
@@ -209,7 +210,7 @@ export const useRoomFilters = (
       result = applyStrategy(result, strategyRef.current);
     }
 
-    return result;
+    return prioritizeExactNameMatches(result, searchText);
   }, [rooms, filters, searchText, activeHotspot, hotspots, nearMeActive]);
 
   return { 
